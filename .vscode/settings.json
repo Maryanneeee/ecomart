@@ -1,0 +1,44 @@
+{
+  // EcoMart VS Code Workspace Settings
+  // Place this file at: C:\xampp\htdocs\ecomart\.vscode\settings.json
+
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.wordWrap": "on",
+  "editor.fontSize": 14,
+
+  // PHP settings
+  "php.validate.executablePath": "C:\\xampp\\php\\php.exe",
+  "php.suggest.basic": false,
+
+  // File associations
+  "files.associations": {
+    "*.php": "php",
+    "*.css": "css",
+    "*.js": "javascript"
+  },
+
+  // Emmet for PHP files (so HTML autocomplete works inside PHP)
+  "emmet.includeLanguages": {
+    "php": "html"
+  },
+
+  // Exclude node_modules and vendor from search
+  "search.exclude": {
+    "**/vendor/**": true,
+    "**/node_modules/**": true
+  },
+  "files.exclude": {
+    "**/vendor/**": false
+  },
+
+  // Format on paste
+  "editor.formatOnPaste": true,
+
+  // Show whitespace
+  "editor.renderWhitespace": "boundary",
+
+  // Auto-save
+  "files.autoSave": "onFocusChange",
+  "cSpell.words": ["Applicationwalkthrough"]
+}

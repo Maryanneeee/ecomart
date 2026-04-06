@@ -1,0 +1,16 @@
+{
+  // Recommended VS Code extensions for EcoMart PHP development
+  // VS Code will prompt you to install these when you open this workspace
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client",   // PHP IntelliSense (best PHP extension)
+    "xdebug.php-debug",                       // PHP debugging with Xdebug
+    "streetsidesoftware.code-spell-checker",  // Catch typos in code
+    "esbenp.prettier-vscode",                 // Format HTML/CSS/JS
+    "formulahendry.auto-rename-tag",          // Auto-rename HTML closing tags
+    "christian-kohler.path-intellisense",     // Autocomplete file paths
+    "bradlc.vscode-tailwindcss",              // Tailwind CSS hints (useful for classes)
+    "mikestead.dotenv",                       // .env file syntax highlighting
+    "neilbrayfield.php-docblocker",           // Auto-generate PHP docblocks
+    "rangav.vscode-thunder-client"            // Test your PHP APIs (like Postman)
+  ]
+}
