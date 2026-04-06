@@ -69,15 +69,15 @@ require_once __DIR__ . '/../includes/header.php';
   <h1 style="color:#00A651;">✓ Payment Successful!</h1>
   <p>Thank you, <?= htmlspecialchars($user['name'] ?? 'Customer') ?>.</p>
 
-  <div style="background:#fff; border:1px solid #ddd; border-radius:12px; padding:2rem; max-width:500px; margin: 2rem auto; text-align:left;">
+  <div style="background:#fff; border:1px solid #113f88ff; border-radius:12px; padding:2rem; max-width:500px; margin: 2rem auto; text-align:left;">
     <p><strong>Order Number:</strong> #<?= $orderId ?></p>
     <p><strong>Total Paid:</strong> KES <?= number_format($order['total'], 2) ?></p>
     <p><strong>SMS Sent To:</strong> <?= htmlspecialchars($user['phone'] ?? 'No number provided') ?></p>
   </div>
 
   <div style="margin-top: 2rem;">
-    <a href="<?= url('pages/orders.php') ?>" class="btn btn--primary">View My Orders</a>
-    <a href="<?= url('index.php') ?>" class="btn btn--outline" style="margin-left: 10px;">Continue Shopping</a>
+    <a href="<?= url('pages/orders.php') ?>" class="btn btn--secondary">View My Orders</a>
+    <a href="<?= url('index.php') ?>" class="btn btn--secondary" style="margin-left: 10px;">Continue Shopping</a>
   </div>
 
   <?php require_once __DIR__ . '/../includes/footer.php'; ?>

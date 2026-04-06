@@ -11,9 +11,10 @@ if (!function_exists('getCartItems')) {
   {
     $db = getDB();
     $stmt = $db->prepare("
-            SELECT c.quantity, p.price, p.name 
+            SELECT c.quantity, p.price, p.name, p.currency, p.images_json, p.origin_city, p.origin_country, u.name AS seller_name, u.region AS seller_region
             FROM cart_items c 
             JOIN products p ON c.product_id = p.id 
+            LEFT JOIN users u ON p.seller_id = u.id
             WHERE c.user_id = ?
         ");
     $stmt->execute([$userId]);
@@ -27,15 +28,21 @@ $stmt->execute([$userId]);
 $user = $stmt->fetch();
 
 $cartItems = getCartItems($userId);
-$total = 0;
-$subtotal = 0; // Restores your UI subtotal variable
-$preferredPayment = ''; // Restores your UI payment selection variable
+$subtotal = 0; 
+$preferredPayment = ''; 
+$itemCount = 0;
 
 foreach ($cartItems as $item) {
   $itemTotal = $item['price'] * $item['quantity'];
-  $subtotal += $itemTotal; // Calculates the subtotal for the UI
-  $total += $itemTotal;    // Calculates the final total
+  $subtotal += $itemTotal; 
+  $itemCount += $item['quantity'];
 }
+
+$buyerCity = $_SESSION['user_region'] ?? ($user['region'] ?? '');
+$buyerCountry = $user['country_code'] ?? 'KE';
+$initialEstimate = getCartDeliveryEstimate($cartItems, $buyerCity, $subtotal, $buyerCountry);
+$deliveryFee = $buyerCity ? $initialEstimate['fee'] : 0;
+$total = $subtotal + $deliveryFee;
 
 $pageTitle = 'Checkout';
 require_once __DIR__ . '/../includes/header.php';
@@ -185,7 +192,7 @@ require_once __DIR__ . '/../includes/header.php';
       <button id="placeOrderBtn" onclick="placeOrder()"
         class="btn btn--primary btn--full btn--lg"
         style="font-size:1.05rem; padding:1rem; margin-top:.5rem;">
-        💳 Secure Checkout <?= formatPrice($subtotal) ?>
+        💳 Secure Checkout <?= formatPrice($total) ?>
       </button>
 
       <p style="text-align:center; font-size:.78rem; color:var(--text-muted); margin-top:.75rem;">
@@ -227,11 +234,11 @@ require_once __DIR__ . '/../includes/header.php';
           </div>
           <div style="display:flex; justify-content:space-between; font-size:.875rem; margin-bottom:.75rem;">
             <span style="color:var(--text-muted);">Delivery</span>
-            <span id="summaryDeliveryFee" style="color:var(--text-muted);font-size:.82rem;">Enter city above</span>
+            <span id="summaryDeliveryFee" style="color:var(--text-muted);font-size:.82rem;"><?= $buyerCity ? ($deliveryFee == 0 ? '<span style="color:#2E7D32;font-weight:600;">Free</span>' : formatPrice($deliveryFee)) : 'Enter city above' ?></span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:800; color:var(--primary); padding-top:.75rem; border-top:1.5px solid var(--border);">
             <span>Total</span>
-            <span id="summaryTotal"><?= formatPrice($subtotal) ?></span>
+            <span id="summaryTotal"><?= formatPrice($total) ?></span>
           </div>
         </div>
 
@@ -571,10 +578,10 @@ require_once __DIR__ . '/../includes/header.php';
       FlutterwaveCheckout({
         public_key: "FLWPUBK_TEST-715ac5fb4ca9a4e42de1d2bcb3088956-X", // Put your test key here!
         tx_ref: "ECO-" + Math.floor((Math.random() * 1000000000) + 1),
-        amount: <?= $total ?>,
-        currency: "KES",
+        amount: finalAmount,
+        currency: finalCurrency,
         payment_options: "card, mobilemoneykenya", // This fixes the M-Pesa tab issue
-        redirect_url: "<?= url('pages/order-confirmation.php?id=') . 'YOUR_ORDER_VARIABLE_HERE' ?>",
+        redirect_url: BASE_URL + '/pages/order-confirmation.php?id=' + currentOrderId,
         customer: {
           email: "<?= $user['email'] ?? 'customer@ecomart.com' ?>",
           phone_number: "<?= $user['phone'] ?? '' ?>",
